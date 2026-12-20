@@ -36,12 +36,13 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
 .carte{display:grid;grid-template-columns:104px minmax(0,1fr);border:0;border-radius:16px;overflow:hidden;background:var(--paper);color:var(--pink);text-align:left;padding:0}
 .carte>i{display:grid;place-items:center}.carte svg{width:78px;height:78px}
 .carte div{padding:14px 16px;display:grid;gap:3px}.carte b{font:700 31px/1 var(--disp)}.carte span{font-size:15px;line-height:1.35}.carte strong{font-weight:800}
-.tete{background:var(--pc);padding:16px}.tete>div{max-width:828px;margin:0 auto;display:flex;align-items:center;gap:14px}
-.tete svg{width:66px;height:66px;flex:none}.tete h1{font-size:33px}.tete p{font-size:15px;line-height:1.35}
+.tete{position:sticky;top:0;z-index:6;background:var(--pc);padding:max(8px,env(safe-area-inset-top)) 12px 8px}.tete>div{max-width:836px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.tete svg{width:40px;height:40px;flex:none}.tete h1{font-size:27px;margin-left:auto}
+.ret{display:inline-flex;align-items:center;gap:8px;min-height:48px;border:2px solid #ffffffb0;border-radius:12px;background:#0006;color:#fff;padding:6px 16px 6px 10px;font-weight:700;white-space:nowrap;justify-self:start}.ret::before{content:"";width:11px;height:11px;border:solid;border-width:0 0 3px 3px;transform:rotate(45deg);margin:0 1px 0 5px}
 nav{position:fixed;inset:auto 0 0;background:#0a1813;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px max(6px,env(safe-area-inset-bottom));z-index:5}
-nav button{border:0;background:none;min-height:54px;border-radius:10px;font-weight:700;font-size:14px;color:var(--mute);position:relative;padding:4px 2px}
+nav button{border:0;background:none;min-height:60px;border-radius:10px;font-weight:700;font-size:13.5px;color:var(--mute);position:relative;padding:5px 2px;display:grid;justify-items:center;gap:2px}nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-selected=true]{background:var(--gold);color:#22190a}
-nav i{position:absolute;top:4px;right:8px;background:#b9342c;color:#fff;border-radius:99px;min-width:20px;height:20px;font:800 12px/20px Mul;padding:0 5px}
+nav i{position:absolute;top:3px;left:calc(50% + 8px);background:#b9342c;color:#fff;border-radius:99px;min-width:20px;height:20px;font:800 12px/20px Mul;padding:0 5px}
 .bl{background:var(--panel);border-radius:16px;padding:16px 18px;display:grid;gap:10px}.bl h2{font-size:27px}
 .bl ul{padding-left:20px;display:grid;gap:6px}
 .comp{display:grid;gap:9px}.comp div{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:center}
@@ -81,9 +82,9 @@ textarea{width:100%;min-height:240px;border-radius:14px;border:2px solid var(--l
 <h1>Le manoir des Aubépines</h1>
 <p id="acp">Le soir du 24 décembre. La neige tombe, la porte s'ouvre.</p>
 <div class="ch" id="choix"><button class="b p" id="jouer">Jouer</button><button class="b" id="mj">Maître du jeu</button></div>
-<form id="fmj" hidden><label for="mdp">Mot de passe du maître du jeu</label><input class="champ" id="mdp" type="password" inputmode="numeric" autocomplete="off"><div class="ch"><button type="button" class="b" id="retour">Retour</button><button class="b p">Entrer</button></div><p class="er" id="emj" role="alert"></p></form>
+<form id="fmj" hidden><label for="mdp">Mot de passe du maître du jeu</label><input class="champ" id="mdp" type="password" inputmode="numeric" autocomplete="off"><div class="ch"><button type="button" class="b" data-go="home">Retour</button><button class="b p">Entrer</button></div><p class="er" id="emj" role="alert"></p></form>
 </div></section>
-<section id="persos" class="wrap" hidden><h1>Qui êtes-vous ?</h1><div class="cartes" id="cartes"></div><button class="b" id="accueil">Retour à l'accueil</button></section>
+<section id="persos" class="wrap" hidden><button class="ret" data-go="home">Accueil</button><h1>Qui êtes-vous ?</h1><div class="cartes" id="cartes"></div></section>
 <section id="jeu" hidden><header class="tete"><div id="tete"></div></header><main class="wrap" id="vue"></main><nav role="tablist" aria-label="Rubriques" id="nav"></nav></section>
 <button id="zoom" aria-label="Fermer l'image agrandie" hidden></button>
 <template id="pl"><svg viewBox="58 122 946 604" role="img" aria-label="Plan">
@@ -332,16 +333,22 @@ const err=(e,m)=>e.message==='code'?m:"Pas de connexion. Réessayez dans un inst
 const M={};
 async function doc(c){if(!M[c])M[c]=JSON.parse(await ouvre(await nom(c),c));return M[c]}
 const ecran=id=>{for(const s of['home','persos','jeu'])$('#'+s).hidden=s!==id;scrollTo(0,0)};
-async function mj(code){const h=await ouvre('mj.json',code);ses.set(code);document.open();document.write(h);document.close()}
+const rendre=e=>{sv=false;$('#zoom').hidden=true;
+  if(e.v==='jeu'&&S.p){S.o=e.o||'moi';jeu();if(e.d)voir(e.d)}
+  else if(e.v==='persos'||e.v==='jeu')ecran('persos');
+  else{$('#fmj').hidden=e.v!=='mdp';$('#choix').hidden=e.v==='mdp';$('#jouer').textContent=S.p?'Reprendre : '+S.p:'Jouer';ecran('home')}};
+const aller=(e,r)=>{history[r?'replaceState':'pushState'](e,'');rendre(e)};
+const barre=(t,g)=>{const p=moi();$('#tete').innerHTML=`<button class="ret" data-go="${g}">${t}</button><h1>${p.k}</h1>${p.em}`};
+async function mj(code,r){const h=await ouvre('mj.json',code);ses.set(code);history[r?'replaceState':'pushState']({v:'mj'},'');document.open();document.write(h);document.close()}
 $('#sapins').innerHTML=[[60,470,1.5],[160,500,1.1],[770,470,1.4],[860,505,1.2],[700,520,.8]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-5-4h10v14h-10z" fill="#221e1b"/><path d="M-40 0L0-58 40 0zM-32-36L0-90 32-36zM-22-72L0-120 22-72z" fill="#14382c"/><path d="M-22-72L0-120 5-108-12-72zM-32-36L0-90 5-80-20-36z" fill="#e4edf0" opacity=".8"/></g>`).join('');
 $('#flocons').innerHTML=Array.from({length:80},(_,i)=>`<circle cx="${i*137.5%900}" cy="${i*71.3%440}" r="${1.2+i%3*.8}" opacity="${.4+i%4*.14}"/>`).join('');
 $('#cartes').innerHTML=P.map(p=>`<button class="carte" data-p="${p.k}"><i style="background:${p.c}">${p.em}</i><div><b style="color:${p.c}">${p.k}</b><span>${p.role}</span><span><strong>${p.job}</strong>, ${p.trait.toLowerCase()}</span><span>Pour ceux qui aiment ${p.pick}.</span></div></button>`).join('');
-const O=[['moi','Moi'],['famille','Famille'],['secret','Secret'],['docs','Indices'],['notes','Notes']];
+const O=[['moi','Moi','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/>'],['famille','Famille','<circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4M5 16v-4h14v4"/>'],['secret','Secret','<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'],['docs','Indices','<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>'],['notes','Notes','<path d="M4 20l1-5L16 4l4 4L9 19z"/>']];
 let sv=false,dc='',q=null;
 const GENS=['Catherine','Laurent','Victoria','Alice','Juliette','Philippe','Auguste','Madeleine'],ET=['Je ne sais pas','Suspect','Innocent'];
 const moi=()=>P.find(p=>p.k===S.p);
 const V={
-moi:p=>`<section class="bl"><h2>Qui vous êtes</h2>${p.d.map(x=>`<p>${nb(x)}</p>`).join('')}<p><b>Pour bien jouer ce rôle${N}:</b> ${nb(p.play)}</p></section>
+moi:p=>`<section class="bl"><h2>Qui vous êtes</h2><p class="aide">${p.role}. ${p.role2}. ${p.job}, ${p.trait.toLowerCase()}.</p>${p.d.map(x=>`<p>${nb(x)}</p>`).join('')}<p><b>Pour bien jouer ce rôle${N}:</b> ${nb(p.play)}</p></section>
 <section class="bl"><h2>Vos compétences</h2><div class="comp">${SK.map(([n,g])=>{const v=p.sk[n]||0;return`<div class="${v>4?'f':v?'m':''}"><b>+${v}</b><span>${n}<small>${g}</small></span></div>`}).join('')}</div><p class="aide">Lancez le dé 20 et ajoutez le bonus. Il faut atteindre 8 si c'est facile, 12 si c'est normal, 16 si c'est difficile.</p></section>
 <section class="bl"><h2>${nb(p.at[0])}</h2><p>${nb(p.at[1])}</p><button class="b${S.atout?'':' p'}" id="atout" aria-pressed="${!!S.atout}">${S.atout?'Atout déjà utilisé':'Utiliser mon atout, une seule fois'}</button></section>
 <section class="bl"><h2>Vos 3 dés de famille</h2><div class="des">${S.des.map((d,i)=>`<button data-de="${i}" aria-pressed="${!!d}" aria-label="Dé ${i+1}${d?', utilisé':''}">D6</button>`).join('')}</div><p class="aide">Ajoutez un dé 6 à votre jet, ou offrez-le à quelqu'un que vous aidez. Touchez un dé quand il est dépensé, retouchez-le s'il vous est rendu.</p></section>
@@ -354,37 +361,36 @@ docs:()=>`<section class="bl"><h2>Trouver un document</h2><p>Le maître du jeu v
 <div class="liste"><button data-d="PLAN">Le plan du manoir</button>${S.docs.map(d=>`<button data-d="${d.c}" class="${S.vus.includes(d.c)?'':'n'}">${d.t}</button>`).join('')}${S.docs.some(d=>d.k===1)?'<button data-d="COFFRE">Le coffre du bureau</button>':''}</div>`,
 notes:()=>`<section class="bl"><h2>Mes soupçons</h2><div class="sou">${GENS.filter(g=>g!==S.p).map(g=>`<button data-s="${g}" data-v="${S.sou[g]||0}">${g}<small>${ET[S.sou[g]||0]}</small></button>`).join('')}</div></section><section class="bl"><h2><label for="notes">Mes notes</label></h2><textarea id="notes" placeholder="Ce que vous avez vu, entendu, compris…"></textarea><p class="aide">Vos notes restent sur ce téléphone.</p></section>`
 };
-function nav(){const n=S.docs.filter(d=>!S.vus.includes(d.c)).length;$('#nav').innerHTML=O.map(([i,t])=>`<button role="tab" data-o="${i}" aria-selected="${S.o===i}">${t}${i==='docs'&&n?`<i>${n}</i>`:''}</button>`).join('')}
+function nav(){const n=S.docs.filter(d=>!S.vus.includes(d.c)).length;$('#nav').innerHTML=O.map(([i,t,c])=>`<button role="tab" data-o="${i}" aria-selected="${S.o===i}"><svg viewBox="0 0 24 24" aria-hidden="true">${c}</svg>${t}${i==='docs'&&n?`<i>${n}</i>`:''}</button>`).join('')}
 function jeu(){
   const p=moi();if(!p)return ecran('persos');
   document.documentElement.style.setProperty('--pc',p.c);
-  $('#tete').innerHTML=`${p.em}<div><h1>${p.k} ${p.nom}</h1><p>${p.role}<br>${p.job}, ${p.trait.toLowerCase()}</p></div>`;
+  barre('Accueil','home');
   $('#vue').innerHTML=V[S.o](p);if(S.o==='notes')$('#notes').value=S.notes;nav();save();ecran('jeu');
 }
 async function voir(c){
-  const v=$('#vue'),ret='<button class="b" id="liste">Retour aux indices</button>';
-  if(c==='PLAN')v.innerHTML=ret+`<h2>Rez-de-chaussée</h2><div class="plan"></div><h2>Premier étage</h2><div class="plan"></div>`,v.querySelectorAll('.plan').forEach((e,i)=>e.append($('#pl').content.children[i].cloneNode(true)));
-  else if(c==='COFFRE'){q=[0,0,0,0];const f=S.docs.find(d=>d.k===2);v.innerHTML=ret+`<h2>Le coffre du bureau</h2><section class="coffre${f?' ouvert':''}" id="cof"><div class="caisse"><div class="vide"><b>Le testament a disparu.</b><span>Il ne reste qu'une lettre.</span><button class="b p" id="lire" data-d="${f?f.c:''}">Lire la lettre</button></div><div class="porte"><div class="roues">${q.map((_,i)=>`<div><button data-r="${i}" data-x="1" aria-label="Chiffre ${i+1}, plus">▲</button><output id="r${i}">0</output><button data-r="${i}" data-x="-1" aria-label="Chiffre ${i+1}, moins">▼</button></div>`).join('')}</div><button class="b p" id="essai">Ouvrir le coffre</button></div></div><p class="er" id="ecof" role="alert"></p></section>`}
-  else{v.innerHTML=ret+'<p>Ouverture…</p>';try{const d=await doc(c);if(!S.vus.includes(c))S.vus.push(c);v.innerHTML=ret+`<h2>${d.t}</h2><article class="doc">${nb(d.h)}</article>${d.coffre?'<button class="b p" data-d="COFFRE">Essayer le coffre du bureau</button>':''}`;nav();save()}catch(e){v.innerHTML=ret+`<p class="er">${err(e,'Ce document est introuvable.')}</p>`}}
+  const v=$('#vue'),ret='',bas='<button class="ret" data-go="docs">Revenir aux indices</button>';barre('Indices','docs');
+  if(c==='PLAN')v.innerHTML=ret+`<h2>Rez-de-chaussée</h2><div class="plan"></div><h2>Premier étage</h2><div class="plan"></div>`,v.querySelectorAll('.plan').forEach((e,i)=>e.append($('#pl').content.children[i].cloneNode(true))),v.insertAdjacentHTML('beforeend',bas);
+  else if(c==='COFFRE'){q=[0,0,0,0];const f=S.docs.find(d=>d.k===2);v.innerHTML=ret+`<h2>Le coffre du bureau</h2><section class="coffre${f?' ouvert':''}" id="cof"><div class="caisse"><div class="vide"><b>Le testament a disparu.</b><span>Il ne reste qu'une lettre.</span><button class="b p" id="lire" data-d="${f?f.c:''}">Lire la lettre</button></div><div class="porte"><div class="roues">${q.map((_,i)=>`<div><button data-r="${i}" data-x="1" aria-label="Chiffre ${i+1}, plus">▲</button><output id="r${i}">0</output><button data-r="${i}" data-x="-1" aria-label="Chiffre ${i+1}, moins">▼</button></div>`).join('')}</div><button class="b p" id="essai">Ouvrir le coffre</button></div></div><p class="er" id="ecof" role="alert"></p></section>`+bas}
+  else{v.innerHTML=ret+'<p>Ouverture…</p>';try{const d=await doc(c);if(!S.vus.includes(c))S.vus.push(c);v.innerHTML=ret+`<h2>${d.t}</h2><article class="doc">${nb(d.h)}</article>${d.coffre?'<button class="b p" data-d="COFFRE">Essayer le coffre du bureau</button>':''}`+bas;nav();save()}catch(e){v.innerHTML=ret+`<p class="er">${err(e,'Ce document est introuvable.')}</p>`}}
   scrollTo(0,0);
 }
 async function trouve(c){const d=await doc(c);if(!S.docs.some(x=>x.c===c))S.docs.push({c,t:d.t,k:d.coffre});save();return d}
-async function coderole(e){e.preventDefault();const b=$('#cm');try{await ouvre('mj.json',b.value.trim());S.p='';S.o='moi';S.atout=0;S.des=[0,0,0];save();ecran('persos')}catch(x){$('#ecm').textContent=err(x,"Ce n'est pas le bon code.")}}
+async function coderole(e){e.preventDefault();const b=$('#cm');try{await ouvre('mj.json',b.value.trim());S.p='';S.o='moi';S.atout=0;S.des=[0,0,0];save();aller({v:'persos'})}catch(x){$('#ecm').textContent=err(x,"Ce n'est pas le bon code.")}}
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button,img');if(!t)return;const d=t.dataset;
   if(t.id==='zoom'){t.hidden=true;t.innerHTML='';return}
   if(t.tagName==='IMG'){if(t.closest('.doc')){$('#zoom').innerHTML='';$('#zoom').append(t.cloneNode());$('#zoom').hidden=false}return}
-  if(t.id==='jouer')S.p?jeu():ecran('persos');
-  else if(t.id==='mj'||t.id==='retour'){const o=t.id==='mj';$('#fmj').hidden=!o;$('#choix').hidden=o;if(o)$('#mdp').focus()}
-  else if(t.id==='accueil')ecran('home');
-  else if(d.p){S.p=d.p;S.o='moi';jeu()}
-  else if(d.o){S.o=d.o;sv=false;jeu()}
+  if(t.id==='jouer')aller(S.p?{v:'jeu',o:S.o}:{v:'persos'});
+  else if(t.id==='mj'){const c=ses.get();if(c)mj(c).catch(()=>aller({v:'mdp'}));else{aller({v:'mdp'});$('#mdp').focus()}}
+  else if(d.go)aller(d.go==='docs'?{v:'jeu',o:'docs'}:{v:d.go});
+  else if(d.p){S.p=d.p;aller({v:'jeu',o:'moi'},1)}
+  else if(d.o)aller({v:'jeu',o:d.o})
   else if(t.id==='voir'||t.id==='cacher'){sv=t.id==='voir';jeu()}
   else if(t.id==='atout'){S.atout=S.atout?0:1;const y=scrollY;jeu();scrollTo(0,y)}
   else if(d.de){S.des[d.de]=S.des[d.de]?0:1;const y=scrollY;jeu();scrollTo(0,y)}
   else if(d.s){S.sou[d.s]=((S.sou[d.s]||0)+1)%3;S.notes=$('#notes').value;const y=scrollY;jeu();scrollTo(0,y)}
-  else if(t.id==='liste')jeu();
-  else if(d.d)voir(d.d);
+  else if(d.d)aller({v:'jeu',o:'docs',d:d.d});
   else if(d.r){const i=+d.r;q[i]=(q[i]+ +d.x+10)%10;$('#r'+i).textContent=q[i]}
   else if(t.id==='essai'){t.disabled=true;$('#ecof').textContent='';const c=$('#cof');try{const z='COFFRE'+q.join('');await trouve(z);$('#lire').dataset.d=z;c.classList.add('ouvert');nav()}catch(x){$('#ecof').textContent=err(x,'Le coffre résiste.');c.classList.remove('non');void c.offsetWidth;c.classList.add('non')}t.disabled=false}
   else if(t.id==='changer'){t.outerHTML=`<form id="fch" class="bl"><label for="cm">Demandez au maître du jeu d'entrer son code.</label><div class="li"><input class="champ" id="cm" type="password" inputmode="numeric" autocomplete="off"><button class="b p">Valider</button></div><p class="er" id="ecm" role="alert"></p></form>`;$('#cm').focus()}
@@ -394,11 +400,12 @@ document.addEventListener('submit',async e=>{
   if(e.target.id==='fch')return coderole(e);
   e.preventDefault();
   if(e.target.id==='fmj'){$('#emj').textContent='';try{await mj($('#mdp').value.trim())}catch(x){$('#emj').textContent=err(x,'Mot de passe incorrect.')}}
-  if(e.target.id==='fdoc'){const c=norme($('#code').value);if(!c){$('#edoc').textContent="Écrivez d'abord le mot.";return}try{if(c.startsWith('COFFRE'))throw new Error('code');await trouve(c);voir(c)}catch(x){$('#edoc').textContent=err(x,'Ce mot n\'ouvre rien. Vérifiez l\'orthographe.')}}
+  if(e.target.id==='fdoc'){const c=norme($('#code').value);if(!c){$('#edoc').textContent="Écrivez d'abord le mot.";return}try{if(c.startsWith('COFFRE'))throw new Error('code');await trouve(c);aller({v:'jeu',o:'docs',d:c})}catch(x){$('#edoc').textContent=err(x,'Ce mot n\'ouvre rien. Vérifiez l\'orthographe.')}}
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&sv){sv=false;if(S.o==='secret')jeu()}});
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-const m=ses.get();if(m)mj(m).catch(()=>ecran('home'));else ecran('home');
+addEventListener('popstate',e=>{const s=e.state||{v:'home'};if(s.v==='mj'&&ses.get())mj(ses.get(),1).catch(()=>rendre({v:'home'}));else rendre(s)});
+const s0=history.state||{v:'home'};if(s0.v==='mj'&&ses.get())mj(ses.get(),1).catch(()=>aller({v:'home'},1));else aller(s0.v==='mj'?{v:'home'}:s0,1);
 }
 </script>
 </body>

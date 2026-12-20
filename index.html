@@ -392,7 +392,7 @@ salon:{f:'rdc',n:'Grand salon',x:250,y:562,p:'M110 360H430V600H110V540L80 522V43
  ['bouton',1,'Sol, près du feu',"Quelque chose brille entre deux lames du parquet. Un bouton de manchette.","Il est à Laurent. Fausse piste posée par Philippe."],
  ['fenetres',1,'Fenêtres',"Toutes fermées, de l'intérieur. La neige sur le rebord est intacte.","Personne n'est passé par là."],
  ['cadeau',2,'Sous le sapin',"Un paquet que personne ne reconnaît. Sur l'étiquette, l'écriture d'Éléonore : « Pour ma famille réunie ». Dedans, une petite clé, et un mot : « Pour que la vérité soit dite ».","La clé ouvre le grenier. Auguste a posé ce cadeau à 6 h.",'Observation 12','Catherine le voit sans jet'],
- ['boule',2,'Boule du sapin',"La même boule que sur la vieille photo. Derrière, un chiffre écrit à la main.","Énigme de la boîte, encore à confirmer. Sans jet s'ils ont la photo."],
+ ['boule',2,'Boule du sapin',"La même boule que sur la vieille photo. Derrière, un 7 écrit à la main.","Énigme de la boîte : chiffre 7. Sans jet s'ils ont la photo."],
  ['album',3,'Album de famille',"Laurent bébé, Laurent à un an, Laurent à deux ans. Pour Catherine, la première photo, elle marche déjà.","Bonus : Catherine a été adoptée et ne le sait pas.",'Observation 16']]},
 vestiaire:{f:'rdc',n:'Vestiaire',x:357,y:640,p:'M290 600H430V680H290Z',
  d24:["Une petite pièce étroite, juste à côté de l'entrée. Les manteaux s'égouttent en silence. Ça sent la laine mouillée."],
@@ -405,7 +405,7 @@ biblio:{f:'rdc',n:'Bibliothèque',x:305,y:222,p:'M222.9 170H430V360H110V256.8A72
  s:[['Son','Le silence épais des livres'],['Odeur','Vieux papier et thé noir'],['Toucher','Le velours du fauteuil, usé aux accoudoirs']],
  fr:"Une odeur de parfum passe. Celui d'Éléonore.",
  i:[['etageres',1,'Étagères',"Des milliers de dos de cuir. Il faudrait des jours pour tout ouvrir.","Il leur faut le titre du livre préféré : Madeleine le connaît."],
- ['livre',2,'Livre préféré',"Le livre s'ouvre tout seul à la même page, tant il a été lu.","Énigme de la boîte : la page donne un chiffre. Sans jet dès qu'ils ont le titre."],
+ ['livre',2,'Livre préféré',"Le livre s'ouvre tout seul au même endroit, tant il a été lu. Chapitre neuf.","Énigme de la boîte : chiffre 9. Sans jet dès qu'ils ont le titre."],
  ['lettre',2,'Lettre dans le livre',"Une lettre pliée en quatre. « Laurent, merci pour tout ce que tu fais pour cette maison. Personne ne le saura, je te l'ai promis. »","Laurent payait les frais du manoir en secret.",'Fouille 12']]},
 bureau:{f:'rdc',n:'Bureau',x:708,y:278,p:'M600 170H800V330H600Z',code:1,
  d24:["La porte est fermée à clé. Par la serrure, vous devinez un secrétaire, une lampe éteinte, et un tableau un peu penché."],
@@ -424,7 +424,7 @@ sam:{f:'rdc',n:'Salle à manger',x:780,y:390,p:'M600 330H960V395L992 412V478L960
  ev24:["Le dîner","Laisse monter les tensions entre Catherine et Laurent. Auguste pose le téléphone sur la table et lance le message d'Éléonore. Cinq secondes de silence. Philippe : « Et ce code… personne ne l'a, vraiment ? »"],
  ev:["Le petit déjeuner","Auguste pose la boîte d'Éléonore au milieu de la table : la photo de l'horloge, la lettre, le marque-page et la photo du sapin. « Madame m'a demandé de vous laisser faire. »"],
  vide:"Aucun indice caché ici. S'ils fouillent, parle de la chaise vide d'Éléonore : son rond de serviette est encore là.",
- i:[['lettrefoncee',1,'Lettre de la boîte',"L'écriture d'Éléonore est régulière. Sauf quelques lettres, plus noires que les autres.","Énigme de la boîte : mises bout à bout, elles forment « sept ». Chiffre 7."]]},
+ i:[['lettrefoncee',1,'Lettre de la boîte',"L'écriture d'Éléonore est régulière. Sauf quelques lettres, plus noires que les autres.","Énigme de la boîte : mises bout à bout, elles forment « deux ». Chiffre 2."]]},
 cuisine:{f:'rdc',n:'Cuisine',x:675,y:612,p:'M600 560H900V680H600Z',
  d24:["La chaleur vous prend dès la porte. Les casseroles de cuivre brillent, le four ronfle. Une femme en tablier s'essuie les mains en vous voyant."],
  d25:["Il fait bon ici, plus que partout ailleurs. Une pâte lève sous un torchon. Madeleine vous tourne le dos. Elle frotte une assiette déjà propre."],
@@ -480,9 +480,10 @@ const N='\u00a0',nb=t=>typeof t==='string'?t.replace(/« /g,'«'+N).replace(/ ([
 for(const r of Object.values(R))for(const k of['d24','d25','s','pnj','ev','ev24','fr','vide','i'])if(r[k])r[k]=nb(r[k]);
 const P=[['temoin','cuisine','Madeleine l\'a vu'],['robe','couple','Robe tachée'],['cle','hall','Clé empruntée'],['lit','couple','Lit froid'],['valise','couple','Dette'],['poche','couple','Allumettes']];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],K='manoir-narration';
-let S={f:'rdc',w:'24',r:'hall',ok:{},code:['4','7','','']};
+let S={f:'rdc',w:'24',r:'hall',ok:{},code:['4','2','9','7']};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(_){}
 if(!R[S.r])S.r='hall';
+if(S.code.join()==='4,7,,')S.code=['4','2','9','7'];
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}};
 const B={rdc:[58,122,946,604],etage:[58,122,946,604],grenier:[158,176,802,512]},NS='http://www.w3.org/2000/svg';
 for(const [id,r] of Object.entries(R)){

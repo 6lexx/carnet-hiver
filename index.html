@@ -374,16 +374,20 @@ footer{padding:0 16px 32px;display:flex;gap:14px;align-items:center;flex-wrap:wr
 const R={
 hall:{f:'rdc',n:'Hall',x:515,y:395,p:'M430 170H600V680H430Z',
  d24:["Un imposant escalier en bois domine le hall. Des portraits de famille recouvrent les murs. Une vieille horloge et une commode en chêne rappellent l'ancienneté des lieux. Quelques décorations de Noël illuminent la pièce."],
- d25:["La lumière grise du matin tombe sur l'escalier. Les portraits de famille vous suivent des yeux. L'horloge, elle, ne bat plus depuis quinze ans. Dans ce silence, chacun de vos pas résonne."],
+ d25:["La lumière grise du matin tombe sur l'escalier. Les portraits de famille vous suivent des yeux. L'horloge, elle, ne bat plus depuis quinze ans. Près de la commode, les clés de la maison pendent à leur tableau."],
+ ev24:["À 22 h 30, quand ils montent","Philippe reste le dernier en bas. Grand sourire : « Montez, montez. J'éteins les lumières. » Dis-le en passant, sans insister : ils s'en souviendront demain."],
  s:[['Son','Le bois de l\'escalier craque, même quand personne ne monte'],['Odeur','La cire et le sapin'],['Toucher','Un courant d\'air froid passe sous la porte']],
- pnj:['Auguste','Dos droit, mains jointes, voix basse et lente. Il ne ment jamais, mais il attend qu\'on lui pose la bonne question.',[['Sans jet','La veste de Laurent est au vestiaire depuis 22 h'],['Sur la nuit','La cheminée était encore tiède à 7 h. C\'est lui qui a posé le cadeau de Madame, à 6 h'],['Sur le bureau','Il hésite, gêné. C\'est la clé, plus bas dans les indices']]],
+ pnj:['Auguste','Dos droit, mains jointes, voix basse et lente. Il ne ment jamais, mais il attend qu\'on lui pose la bonne question.',[['Sans jet','La veste de Laurent est au vestiaire depuis 22 h'],['Sur la nuit','La cheminée était encore tiède à 7 h. C\'est lui qui a posé le cadeau de Madame, à 6 h'],['Sur la clé','Il est gêné : il croit que la disparition est sa faute']]],
  fr:"L'horloge arrêtée sonne un coup. Un seul.",
  i:[['commode',1,'Commode',"Un registre relié de cuir. Chacun y a signé hier soir, avec son heure d'arrivée.","Qui était là, et à partir de quand."],
  ['porte',1,"Porte d'entrée","Le verrou est en place. Pas une marque, pas une rayure.","Personne n'est entré de force : le coupable est dans la maison."],
  ['horloge',1,'Horloge',"Les aiguilles sont figées sur quatre heures. La poussière s'est déposée dessus.","Énigme de la boîte : avec la photo, elle donne le chiffre 4."],
+ ['tableau',1,'Tableau des clés',"Chaque clé a son crochet et son étiquette. Auguste est un homme d'ordre. Pourtant, la clé du bureau pend au mauvais crochet.","Quelqu'un l'a prise, puis raccrochée dans le noir. Ce n'est pas Auguste."],
  ['tapis',2,'Tapis',"Le tapis est humide sous vos doigts. De la neige a fondu ici, cette nuit.","Quelqu'un est sorti puis rentré : Madeleine.",'Observation 12'],
  ['rampe',2,"Rampe de l'escalier","Sur le bois clair, une trace noire. On devine presque des doigts.","De la suie : quelqu'un est monté après avoir touché la cheminée.",'Observation 12','Juliette la voit sans jet'],
- ['cle',2,'Auguste et la clé',"J'ai prêté la clé du bureau à Monsieur Philippe, hier soir. Pour ranger les cadeaux, m'a-t-il dit.","Philippe avait la clé dès 22 h 30, et l'a rendue à 7 h.",'Persuasion 16',"Sans jet pour Alice, ou si on lui parle du coffre vide"]]},
+ ['ficelle',2,'La clé du bureau',"Toutes les clés portent une ficelle rouge. Toutes, sauf celle-ci : elle a été arrachée. Et l'anneau laisse du noir sur vos doigts.","De la suie : la clé a été remise après le feu. Le bout de ficelle est dans la poche de Philippe.",'Observation 12'],
+ ['ronde',2,'La ronde d\'Auguste',"À 23 heures, en faisant ma ronde, la clé du bureau n'était plus là. J'ai cru l'avoir égarée. À 7 heures, elle était revenue.","Elle a été volée entre 22 h 30 et 23 h. Sans jet, si on lui parle de la clé."],
+ ['cle',2,'Qui traînait dans le hall ?',"Vers 22 h 30, Monsieur Philippe fouillait près de la commode. Il cherchait des allumettes. Pour fumer, m'a-t-il dit.","Philippe ne fume pas, et Catherine le sait. C'est là qu'il a volé la clé.",'Persuasion 16',"Sans jet pour Alice, ou si on montre à Auguste le mauvais crochet"]]},
 salon:{f:'rdc',n:'Grand salon',x:250,y:562,p:'M110 360H430V600H110V540L80 522V438L110 420Z',
  d24:["Une grande cheminée en pierre réchauffe le salon. Un magnifique sapin de Noël se dresse près de la fenêtre. Des fauteuils en velours entourent une table basse, tandis que des photographies familiales reposent au-dessus de la cheminée."],
  d25:["Le feu est mort. Dans la grande cheminée, il ne reste que des cendres, et une odeur de brûlé un peu trop forte.","Près de la fenêtre, le sapin scintille au-dessus des cadeaux. Sur la cheminée, toute la famille vous sourit, figée dans ses cadres."],
@@ -416,7 +420,7 @@ bureau:{f:'rdc',n:'Bureau',x:708,y:278,p:'M600 170H800V330H600Z',code:1,
  i:[['dossiers',1,'Dossiers',"Les papiers de la succession sont en désordre. Quelqu'un est passé avant vous.","C'est Victoria, juste après son arrivée le 24. Le coffre était fermé."],
  ['coffre',1,'Coffre ouvert',"Vide. Une trace dans la poussière montre où le testament était posé.","Le testament a été volé. L'enquête commence."],
  ['notaire',2,'Lettre du notaire',"« Je vous confirme que ce testament favorise l'un de vos deux enfants. »","Il avantageait Laurent ou Catherine.",'Déduction 8','Victoria la comprend sans jet'],
- ['serrure',2,'Serrure de la porte',"Pas une griffure sur le métal. Elle a été ouverte, pas forcée.","Quelqu'un avait la clé : demandez à Auguste.",'Déduction 12','Laurent le voit sans jet']]},
+ ['serrure',2,'Serrure de la porte',"Pas une griffure sur le métal. Elle a été ouverte, pas forcée.","Quelqu'un avait la clé : le tableau est dans le hall. Auguste devient suspect un moment.",'Déduction 12','Laurent le voit sans jet']]},
 sam:{f:'rdc',n:'Salle à manger',x:780,y:390,p:'M600 330H960V395L992 412V478L960 495V560H600Z',
  d24:["La table est dressée pour toute la famille. Les bougies tremblent dans l'argenterie. En bout de table, une chaise reste vide. Personne n'ose la déplacer."],
  d25:["Les bougies ont coulé sur la nappe. Le café fume, les tartines refroidissent. Dehors, la neige a effacé la route. La chaise du bout est toujours vide."],
@@ -440,11 +444,11 @@ couple:{f:'etage',n:'Chambre de Catherine et Philippe',m:'Catherine et Philippe'
  d24:["Une grande chambre, dans la tour. Le lit est fait au carré. Deux valises attendent, l'une ouverte et bien rangée, l'autre fermée."],
  d25:["Le lit est défait, mais d'un seul côté. Une robe de chambre a été jetée sur un fauteuil. La valise de Philippe est fermée. Celle de Catherine, grande ouverte."],
  s:[['Son','Le plancher grince près du fauteuil'],['Odeur','Eau de Cologne, et une pointe de fumée']],
- ev:["Si Philippe les surprend","Grand sourire, il tapote ses poches. « Vous cherchez quelque chose, ma belle ? » Pour la robe : « Je suis descendu ranimer le feu. » Pour la clé : « Pour ranger les cadeaux. »"],
+ ev:["Si Philippe les surprend","Grand sourire, il tapote ses poches. « Vous cherchez quelque chose, ma belle ? » Pour la robe : « Je suis descendu ranimer le feu. » Pour la clé : « Quelle clé ? » Puis, si on insiste : « Je cherchais des allumettes, c'est tout. »"],
  i:[['robe',1,'Robe de chambre',"Une robe de chambre d'homme. Sur la manche, une longue traînée noire.","De la suie : Philippe a touché la cheminée."],
  ['valise',2,'Valise de Philippe',"Sous les chemises, une enveloppe de la banque. « Dernier rappel. 48 750 €. »","Le mobile : Philippe est endetté.",'Fouille 12'],
  ['lit',2,'Le lit',"À dire à Catherine seule : « Cette nuit, vers 2 h, tu as tendu la main. La place à côté de toi était froide. »","Philippe n'était pas couché. Sans jet, si quelqu'un interroge Catherine."],
- ['poche',3,'Poche de la robe',"Une boîte d'allumettes, aux armes du manoir. Il en manque une.","Philippe ne fume pas : c'est lui qui a allumé le feu.",'Fouille 16']]},
+ ['poche',3,'Poche de la robe',"Une boîte d'allumettes du manoir. Et, coincé dessous, un petit bout de ficelle rouge.","La ficelle vient de la clé du bureau. Il a volé la clé et allumé le feu.",'Fouille 16']]},
 filles:{f:'etage',n:'Chambre des filles',x:250,y:562,p:'M110 360H430V680H290V600H110V540L80 522V438L110 420Z',
  d24:["Trois lits, comme autrefois. Sur le rebord de la fenêtre, quelqu'un a laissé les vieux jouets."],
  d25:["Trois lits défaits, trois valises, trois façons de ranger ses affaires. Sur le mur, des traits de crayon : les tailles des cousines, année après année."],
@@ -478,7 +482,7 @@ grenier:{f:'grenier',n:'Grenier',x:560,y:400,p:'M260 210H860V330H930V560H860V640
 };
 const N='\u00a0',nb=t=>typeof t==='string'?t.replace(/« /g,'«'+N).replace(/ ([»!?:;…])/g,N+'$1').replace(/(\d) h\b/g,'$1'+N+'h').replace(/\bh (\d)/g,'h'+N+'$1'):Array.isArray(t)?t.map(nb):t;
 for(const r of Object.values(R))for(const k of['d24','d25','s','pnj','ev','ev24','fr','vide','i'])if(r[k])r[k]=nb(r[k]);
-const P=[['temoin','cuisine','Madeleine l\'a vu'],['robe','couple','Robe tachée'],['cle','hall','Clé empruntée'],['lit','couple','Lit froid'],['valise','couple','Dette'],['poche','couple','Allumettes']];
+const P=[['temoin','cuisine','Madeleine l\'a vu'],['robe','couple','Robe tachée'],['cle','hall','Clé volée'],['lit','couple','Lit froid'],['valise','couple','Dette'],['poche','couple','Ficelle et allumettes']];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],K='manoir-narration';
 let S={f:'rdc',w:'24',r:'hall',ok:{},code:['4','2','9','7']};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(_){}
